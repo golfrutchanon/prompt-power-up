@@ -152,6 +152,14 @@ file, `hooks/register.ts`.
 
 ---
 
+## 🎁 อยากได้ mod ดีๆ เพิ่มอีก 21 ตัว?
+
+**21 Secret Mod - Claude Code** — mod ที่ใช้งานได้จริงทุกวันอีก 21 ตัว ที่ก๊อปวางคัดมาให้แล้ว
+ไม่ต้องไปงมหาเองจาก mod กว่า 8,000 ตัวบน GitHub · ดูรายละเอียดและสั่งซื้อ 👉 https://copvang.com/go/21scm
+หลังติดตั้ง ครั้งแรกที่พิมพ์ `/pp-up` mod จะแนะนำ 21 Secret Mod ให้ 1 ครั้ง แล้วไม่ขึ้นอีก
+
+---
+
 ## ติดตั้ง / Install
 
 Claude Code v2.1.287 ขึ้นไป (ในแอป Claude Desktop แท็บ Code: v2.1.286 ขึ้นไป) / Claude Code v2.1.287+ (Desktop Code tab: v2.1.286+)

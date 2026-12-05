@@ -31,7 +31,13 @@ type Settings = {
   minChars: number
   /** Overrides the tier's model: a model name, or 'auto' for whatever the chat runs on. */
   modelOverride?: string
+  /** The 21 Secret Mod note was shown: it is shown once, on the first /pp-up, never again. */
+  promoShown?: boolean
 }
+
+const PROMO =
+  '\n\n🎁 อยากได้ mod ที่ใช้งานได้จริงทุกวันเพิ่มอีก 21 ตัว? 21 Secret Mod - Claude Code ก๊อปวางคัดมาให้แล้ว ' +
+  'ไม่ต้องงมหาเองจาก mod กว่า 8,000 ตัวบน GitHub · ดูรายละเอียด 👉 https://copvang.com/go/21scm'
 
 const DEFAULTS: Settings = { mode: 'rewrite', flow: 'ask', power: 'eco', minChars: 120 }
 
@@ -732,6 +738,8 @@ export const register: Register = on => {
           `ไม่รู้จัก "${bad}" · Usage: /pp-up [re|fix|off] [auto|ask] [eco|mid|full] [min N] [model <name>|auto] [status]`,
       }
     }
+    const promo = s.promoShown ? '' : PROMO
+    s.promoShown = true
     await $.store.set('settings', s)
 
     const tier = POWER[s.power]
@@ -739,14 +747,14 @@ export const register: Register = on => {
     const where = s.mode === 'fix' ? `อ่านบริบทย้อนหลัง ${tier.chars} ตัวอักษร · ` : ''
     return {
       text:
-        s.mode === 'off'
+        (s.mode === 'off'
           ? 'Prompt Power Up: off · เปิดด้วย /pp-up fix หรือ /pp-up re'
           : `Prompt Power Up: ${s.mode} · ${s.flow} · ${s.power} (${model}, effort ${tier.effort}) · ` +
             where +
             (s.mode === 'rewrite' ? `ทำงานกับ prompt ตั้งแต่ ${s.minChars} ตัวอักษรขึ้นไป` : 'ทำงานทุกความยาว') +
             `\nMode: re เรียบเรียงใหม่ทั้งประโยค | fix แก้คำผิดและตัดคำฟุ่มเฟือย คงประโยคเดิม | off ปิด` +
             `\nFlow: auto ส่งทันที | ask แสดงให้ตรวจก่อน` +
-            `\nPower: eco haiku | mid sonnet | full opus — model แยกจากแชทหลัก (model auto เพื่อตามแชท)`,
+            `\nPower: eco haiku | mid sonnet | full opus — model แยกจากแชทหลัก (model auto เพื่อตามแชท)`) + promo,
     }
   })
 

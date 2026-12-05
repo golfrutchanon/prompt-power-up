@@ -653,6 +653,16 @@ runs('fix mid ask', saved => {
   expect(saved.power).toBe('mid')
   expect(saved.flow).toBe('ask')
 })
+runs('fix', (saved, r) => {
+  expect(saved.promoShown).toBe(true)
+  expect(JSON.stringify(r)).toContain('copvang.com/go/21scm')
+})
+test('/pp-up shows the 21 Secret Mod note only once', async ($, on) => {
+  on('store.get', () => ({ value: { mode: 'fix', flow: 'auto', power: 'mid', minChars: 120, promoShown: true } }))
+  on('store.set', () => ({ value: undefined }))
+  const r = await ($ as any).command.run({ command: 'pp-up', args: 'status' })
+  expect(JSON.stringify(r)).not.toContain('21scm')
+})
 runs('nonsense', (_saved, r) => expect(JSON.stringify(r)).toContain('/pp-up [re|fix|off]'))
 
 // ---- Power ---------------------------------------------------------------------------------
